@@ -1,0 +1,1612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConceptVerse AI | Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --purple: #7558f5;
+    --blue: #5a8cff;
+    --bg: #f5f6ff;
+    --white: #ffffff;
+    --text: #242345;
+    --muted: #9292ae;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: #fff;
+    padding: 25px 18px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid #eee;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.logo-icon {
+    background: linear-gradient(135deg, #7558f5, #5a8cff);
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.menu-title {
+    color: #aaa;
+    font-size: 11px;
+    margin: 22px 12px 12px;
+    letter-spacing: 1.5px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px;
+    border-radius: 12px;
+    color: #8585a1;
+    cursor: pointer;
+    margin-bottom: 6px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #eeeaff;
+    color: var(--purple);
+}
+
+.nav-item.active {
+    font-weight: 600;
+}
+
+.nav-item i {
+    width: 20px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+    width: calc(100% - 250px);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 13px 18px;
+    border-radius: 14px;
+    width: 340px;
+    border: 1px solid #eee;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icon-btn {
+    background: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    border: none;
+    color: #777;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffd2e5, #c6d4ff);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: #5e50b7;
+}
+
+/* WELCOME */
+
+.welcome {
+    background: linear-gradient(120deg, #7558f5, #6194ff);
+    border-radius: 25px;
+    padding: 35px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    font-size: 13px;
+    opacity: .9;
+    line-height: 1.8;
+}
+
+.welcome button {
+    margin-top: 22px;
+    background: white;
+    color: var(--purple);
+    border: none;
+    border-radius: 12px;
+    padding: 13px 22px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.welcome-art {
+    font-size: 100px;
+    opacity: .9;
+    padding-right: 30px;
+}
+
+/* SECTION */
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.section-header h2 {
+    font-size: 19px;
+}
+
+.section-header p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.see-all {
+    color: var(--purple);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    border: 1px solid #eee;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    font-size: 24px;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.purple { background: #eeeaff; color: #7558f5; }
+.blue { background: #e7f0ff; color: #5088f5; }
+.orange { background: #fff0df; color: #ff9a3c; }
+.green { background: #e4fff1; color: #29b77a; }
+
+/* GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 23px;
+    border: 1px solid #eee;
+}
+
+/* AI EXPLORER */
+
+.explorer {
+    background: linear-gradient(135deg, #f2edff, #edf5ff);
+}
+
+.explorer h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.explorer p {
+    color: #8585a1;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.select-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+select {
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: white;
+    outline: none;
+    font-size: 12px;
+    width: 100%;
+}
+
+.topic-input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    outline: none;
+    margin-bottom: 16px;
+    font-size: 12px;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #7558f5, #5a8cff);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* INTERESTS */
+
+.interests {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.interest {
+    text-align: center;
+    padding: 17px 8px;
+    background: white;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.interest:hover,
+.interest.selected {
+    border-color: var(--purple);
+    background: #f3efff;
+    transform: translateY(-3px);
+}
+
+.interest .emoji {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 9px;
+}
+
+.interest span:last-child {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* LEARNING CARDS */
+
+.learning-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.learning-card {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid #eee;
+}
+
+.course-art {
+    height: 110px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    margin-bottom: 16px;
+}
+
+.art1 { background: linear-gradient(135deg, #ffe6d3, #fff2e6); }
+.art2 { background: linear-gradient(135deg, #dceaff, #eef5ff); }
+.art3 { background: linear-gradient(135deg, #e8dcff, #f5efff); }
+
+.learning-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.learning-card p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.progress {
+    height: 6px;
+    background: #eee;
+    border-radius: 20px;
+    margin: 15px 0 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #7558f5, #5a8cff);
+    border-radius: 20px;
+}
+
+.learning-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.learning-bottom span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.learning-bottom button {
+    border: none;
+    background: #eeeaff;
+    color: var(--purple);
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* RIGHT SIDE */
+
+.goal-card {
+    background: linear-gradient(135deg, #fff5e8, #fffaf3);
+}
+
+.goal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.goal-top h3 {
+    font-size: 15px;
+}
+
+.goal-circle {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    border: 9px solid #ffe1b9;
+    border-top-color: #ff9c42;
+    display: grid;
+    place-items: center;
+    margin: 20px auto;
+}
+
+.goal-circle h2 {
+    font-size: 22px;
+}
+
+.goal-card p {
+    font-size: 12px;
+    color: #888;
+    text-align: center;
+}
+
+.goal-card button {
+    width: 100%;
+    margin-top: 18px;
+    background: #ff9c42;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* AI BUDDY */
+
+.buddy {
+    background: linear-gradient(135deg, #eeeaff, #e8f2ff);
+}
+
+.buddy-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.buddy h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.buddy p {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.8;
+}
+
+.buddy button {
+    margin-top: 15px;
+}
+
+/* PROFILE */
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #d9caff, #b7d4ff);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+}
+
+.profile-card h3 {
+    font-size: 14px;
+}
+
+.profile-card p {
+    font-size: 11px;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* RECENT TOPICS */
+
+.topic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.topic-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.topic-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+}
+
+.topic-item h4 {
+    font-size: 12px;
+}
+
+.topic-item p {
+    color: #999;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* ACHIEVEMENTS */
+
+.achievements {
+    display: flex;
+    gap: 15px;
+}
+
+.achievement {
+    flex: 1;
+    text-align: center;
+    padding: 16px 8px;
+    background: #faf9ff;
+    border-radius: 14px;
+}
+
+.achievement i {
+    font-size: 25px;
+    color: #ffb547;
+    margin-bottom: 10px;
+}
+
+.achievement h4 {
+    font-size: 11px;
+}
+
+.achievement p {
+    font-size: 10px;
+    color: #999;
+    margin-top: 5px;
+}
+
+/* RECOMMENDATIONS */
+
+.recommend-card {
+    background: linear-gradient(135deg, #eafff4, #f3fffb);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.recommend-card h3 {
+    font-size: 14px;
+}
+
+.recommend-card p {
+    font-size: 11px;
+    color: #888;
+    margin-top: 7px;
+}
+
+.recommend-card button {
+    background: #29b77a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+/* SEARCH */
+
+.hidden {
+    display: none !important;
+}
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #242345;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 13px;
+    font-size: 13px;
+    z-index: 999;
+    display: none;
+}
+
+/* MOBILE */
+
+.menu-toggle {
+    display: none;
+}
+
+@media(max-width:1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .3s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .menu-toggle {
+        display: grid;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        width: 100%;
+        order: 3;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .welcome-art {
+        font-size: 55px;
+        padding: 0;
+    }
+
+    .interests {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .learning-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .achievements {
+        flex-wrap: wrap;
+    }
+
+    .achievement {
+        min-width: 40%;
+    }
+}
+
+@media(max-width:450px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .welcome-art {
+        display: none;
+    }
+
+    .select-row {
+        grid-template-columns: 1fr;
+    }
+
+    .interests {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-brain"></i>
+        </div>
+        <div>Concept<span>Verse</span></div>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <div class="nav-item active" onclick="navigate('Dashboard',this)">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </div>
+
+    <div class="nav-item" onclick="navigate('AI Concept Explorer',this)">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> AI Concept Explorer
+    </div>
+
+    <div class="nav-item" onclick="navigate('My Learning',this)">
+        <i class="fa-solid fa-book-open"></i> My Learning
+    </div>
+
+    <div class="nav-item" onclick="navigate('Quiz & Results',this)">
+        <i class="fa-solid fa-clipboard-check"></i> Quiz & Results
+    </div>
+
+    <div class="nav-item" onclick="navigate('Progress',this)">
+        <i class="fa-solid fa-chart-line"></i> Progress
+    </div>
+
+    <p class="menu-title">PERSONAL</p>
+
+    <div class="nav-item" onclick="navigate('My Profile',this)">
+        <i class="fa-solid fa-user"></i> My Profile
+    </div>
+
+    <div class="nav-item" onclick="navigate('Achievements',this)">
+        <i class="fa-solid fa-trophy"></i> Achievements
+    </div>
+
+    <div class="nav-item" onclick="navigate('AI Learning Buddy',this)">
+        <i class="fa-solid fa-robot"></i> AI Learning Buddy
+    </div>
+
+    <div class="nav-item" onclick="navigate('Settings',this)">
+        <i class="fa-solid fa-gear"></i> Settings
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+        <div style="display:flex;align-items:center;gap:15px;">
+            <button class="icon-btn menu-toggle" onclick="toggleSidebar()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+                <h2 style="font-size:19px;">Dashboard</h2>
+                <p style="font-size:11px;color:#999;margin-top:4px;">
+                    Your personalized learning space
+                </p>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <i class="fa-solid fa-search" style="color:#aaa;"></i>
+            <input type="text" id="searchInput"
+                   placeholder="Search topics, courses..."
+                   oninput="searchContent()">
+        </div>
+
+        <div class="top-actions">
+            <button class="icon-btn" onclick="showToast('You are all caught up!')">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <div class="avatar">S</div>
+        </div>
+
+    </div>
+
+    <!-- WELCOME -->
+    <section class="welcome">
+
+        <div>
+            <h1>Hey, Student! 👋</h1>
+
+            <p>
+                Welcome back to ConceptVerse AI.<br>
+                Turn your interests into knowledge and make learning fun!
+            </p>
+
+            <button onclick="scrollToExplorer()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                Explore Concepts
+            </button>
+        </div>
+
+        <div class="welcome-art">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-book"></i>
+            </div>
+            <h3>12</h3>
+            <p>Topics Learned</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+            <h3>8.5 hrs</h3>
+            <p>Learning Time</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <h3 id="xpCount">850 XP</h3>
+            <p>Total XP Points</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="fa-solid fa-fire"></i>
+            </div>
+            <h3>7 Days</h3>
+            <p>Learning Streak</p>
+        </div>
+
+    </section>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="content-grid">
+
+        <!-- LEFT -->
+        <div>
+
+            <!-- AI CONCEPT EXPLORER -->
+            <section class="section" id="explorer">
+
+                <div class="section-header">
+                    <div>
+                        <h2>AI Concept Explorer ✨</h2>
+                        <p>Learn any concept through your favorite interest.</p>
+                    </div>
+                </div>
+
+                <div class="card explorer">
+
+                    <h3>What do you want to learn today?</h3>
+
+                    <p>
+                        Select your education details and topic.
+                        AI will help you understand concepts in a fun way.
+                    </p>
+
+                    <div class="select-row">
+
+                        <select id="institution">
+                            <option value="">School / College</option>
+                            <option>School</option>
+                            <option>College</option>
+                        </select>
+
+                        <select id="course">
+                            <option value="">Class / Course</option>
+                            <option>Class 6</option>
+                            <option>Class 7</option>
+                            <option>Class 8</option>
+                            <option>Class 9</option>
+                            <option>Class 10</option>
+                            <option>Class 11</option>
+                            <option>Class 12</option>
+                            <option>B.E / B.Tech</option>
+                            <option>B.Sc</option>
+                            <option>BCA</option>
+                            <option>MCA</option>
+                        </select>
+
+                    </div>
+
+                    <div class="select-row">
+
+                        <select id="subject">
+                            <option value="">Select Subject</option>
+                            <option>Mathematics</option>
+                            <option>Physics</option>
+                            <option>Chemistry</option>
+                            <option>Biology</option>
+                            <option>Computer Science</option>
+                            <option>English</option>
+                            <option>Data Science</option>
+                        </select>
+
+                        <select id="topicSelect">
+                            <option value="">Select Topic</option>
+                            <option>Fractions</option>
+                            <option>Algebra</option>
+                            <option>Photosynthesis</option>
+                            <option>Gravity</option>
+                            <option>Artificial Intelligence</option>
+                            <option>Machine Learning</option>
+                            <option>Data Structures</option>
+                            <option>Electricity</option>
+                        </select>
+
+                    </div>
+
+                    <input type="text" class="topic-input"
+                           id="customTopic"
+                           placeholder="Or enter your own concept...">
+
+                    <p style="margin-bottom:10px;font-weight:600;color:#555;">
+                        Choose your learning interest
+                    </p>
+
+                    <div class="interests" style="margin-bottom:20px;">
+
+                        <div class="interest selected" onclick="selectInterest(this,'Cricket')">
+                            <span class="emoji">🏏</span>
+                            <span>Cricket</span>
+                        </div>
+
+                        <div class="interest" onclick="selectInterest(this,'Football')">
+                            <span class="emoji">⚽</span>
+                            <span>Football</span>
+                        </div>
+
+                        <div class="interest" onclick="selectInterest(this,'Gaming')">
+                            <span class="emoji">🎮</span>
+                            <span>Gaming</span>
+                        </div>
+
+                        <div class="interest" onclick="selectInterest(this,'Cooking')">
+                            <span class="emoji">🍳</span>
+                            <span>Cooking</span>
+                        </div>
+
+                        <div class="interest" onclick="selectInterest(this,'Movies')">
+                            <span class="emoji">🎬</span>
+                            <span>Movies</span>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-btn" onclick="exploreConcept()">
+                        <i class="fa-solid fa-sparkles"></i>
+                        Generate AI Explanation
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- CONTINUE LEARNING -->
+            <section class="section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Continue Learning 📚</h2>
+                        <p>Pick up where you left off.</p>
+                    </div>
+                    <span class="see-all" onclick="showToast('Showing all courses')">
+                        View All →
+                    </span>
+                </div>
+
+                <div class="learning-cards">
+
+                    <div class="learning-card searchable">
+
+                        <div class="course-art art1">🧮</div>
+
+                        <h3>Algebra Basics</h3>
+                        <p>Mathematics • Class 10</p>
+
+                        <div class="progress">
+                            <div class="progress-bar" style="width:65%;"></div>
+                        </div>
+
+                        <div class="learning-bottom">
+                            <span>65% completed</span>
+                            <button onclick="startCourse('Algebra Basics')">
+                                Continue
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="learning-card searchable">
+
+                        <div class="course-art art2">🌍</div>
+
+                        <h3>Gravity & Motion</h3>
+                        <p>Physics • Class 9</p>
+
+                        <div class="progress">
+                            <div class="progress-bar" style="width:40%;"></div>
+                        </div>
+
+                        <div class="learning-bottom">
+                            <span>40% completed</span>
+                            <button onclick="startCourse('Gravity & Motion')">
+                                Continue
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="learning-card searchable">
+
+                        <div class="course-art art3">🤖</div>
+
+                        <h3>Introduction to AI</h3>
+                        <p>Computer Science</p>
+
+                        <div class="progress">
+                            <div class="progress-bar" style="width:80%;"></div>
+                        </div>
+
+                        <div class="learning-bottom">
+                            <span>80% completed</span>
+                            <button onclick="startCourse('Introduction to AI')">
+                                Continue
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RECENT TOPICS -->
+            <section class="section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Recent Topics 🕒</h2>
+                        <p>Your recently explored concepts.</p>
+                    </div>
+                </div>
+
+                <div class="card topic-list">
+
+                    <div class="topic-item searchable">
+                        <div class="topic-icon purple">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h4>Quadratic Equations</h4>
+                            <p>Mathematics • 20 min ago</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-item searchable">
+                        <div class="topic-icon blue">
+                            <i class="fa-solid fa-atom"></i>
+                        </div>
+                        <div>
+                            <h4>Newton's Laws</h4>
+                            <p>Physics • Yesterday</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-item searchable">
+                        <div class="topic-icon green">
+                            <i class="fa-solid fa-dna"></i>
+                        </div>
+                        <div>
+                            <h4>Cell Structure</h4>
+                            <p>Biology • 2 days ago</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RECOMMENDED TOPICS -->
+            <section class="section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Recommended Topics 🎯</h2>
+                        <p>AI suggestions based on your learning.</p>
+                    </div>
+                </div>
+
+                <div class="recommend-card searchable">
+
+                    <div>
+                        <h3>✨ Explore Probability</h3>
+                        <p>Understand probability through cricket match predictions.</p>
+                    </div>
+
+                    <button onclick="startCourse('Probability')">
+                        Explore
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div>
+
+            <!-- DAILY GOAL -->
+            <section class="section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Daily Learning Goal 🎯</h2>
+                    </div>
+                </div>
+
+                <div class="card goal-card">
+
+                    <div class="goal-top">
+                        <h3>Today's Goal</h3>
+                        <i class="fa-solid fa-bullseye" style="color:#ff9c42;"></i>
+                    </div>
+
+                    <div class="goal-circle">
+                        <div>
+                            <h2 id="goalPercent">60%</h2>
+                            <p style="font-size:10px;">Completed</p>
+                        </div>
+                    </div>
+
+                    <p id="goalText">18 / 30 minutes completed</p>
+
+                    <button onclick="completeGoal()">
+                        <i class="fa-solid fa-plus"></i> Add Learning Time
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- QUIZ PERFORMANCE -->
+            <section class="section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Quiz Performance 📊</h2>
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+
+                        <div>
+                            <p style="font-size:12px;color:#999;">Average Score</p>
+                            <h2 style="font-size:28px;margin-top:8px;">85%</h2>
+                            <p style="font-size:11px;color:#29b77a;margin-top:6px;">
+                                <i class="fa-solid fa-arrow-up"></i> Great progress!
+                            </p>
+                        </div>
+
+                        <div style="font-size:55px;color:#7558f5;">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="progress" style="margin-top:22px;">
+                        <div class="progress-bar" style="width:85%;"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- LEARNING PROGRESS -->
+            <section class="section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Learning Progress 📈</h2>
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <div style="display:flex;justify-content:space-between;margin-bottom:15px;">
+                        <p style="font-size:12px;color:#888;">Weekly Progress</p>
+                        <p style="font-size:12px;font-weight:600;color:#7558f5;">75%</p>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar" style="width:75%;"></div>
+                    </div>
+
+                    <p style="font-size:11px;color:#999;margin-top:14px;">
+                        You are doing amazing! Keep learning every day.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- PROFILE -->
+            <section class="section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Student Profile 👤</h2>
+                    </div>
+                    <span class="see-all" onclick="showToast('Profile editing demo')">
+                        Edit
+                    </span>
+                </div>
+
+                <div class="card profile-card">
+
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+
+                    <div>
+                        <h3>Student Name</h3>
+                        <p>Class 10 • Science</p>
+                        <p>Learning Enthusiast ✨</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- AI BUDDY -->
+            <section class="section">
+
+                <div class="card buddy">
+
+                    <div class="buddy-icon">🤖</div>
+
+                    <h3>Meet Your AI Learning Buddy!</h3>
+
+                    <p>
+                        Need help understanding a difficult concept?
+                        Your AI buddy is always ready to help.
+                    </p>
+
+                    <button class="primary-btn"
+                            onclick="showToast('AI Learning Buddy opened!')">
+                        Chat with Buddy
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- ACHIEVEMENTS -->
+            <section class="section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>XP & Achievements 🏆</h2>
+                    </div>
+                </div>
+
+                <div class="card achievements">
+
+                    <div class="achievement">
+                        <i class="fa-solid fa-fire"></i>
+                        <h4>7 Day Streak</h4>
+                        <p>Consistency</p>
+                    </div>
+
+                    <div class="achievement">
+                        <i class="fa-solid fa-star"></i>
+                        <h4>Quiz Master</h4>
+                        <p>High Scores</p>
+                    </div>
+
+                    <div class="achievement">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h4>Explorer</h4>
+                        <p>12 Topics</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+/* SIDEBAR */
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+/* NAVIGATION */
+
+function navigate(page, element) {
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    showToast(page + " selected");
+
+    if(page === "AI Concept Explorer") {
+        scrollToExplorer();
+    }
+
+    if(page === "Dashboard") {
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }
+
+    if(page === "My Learning") {
+        document.querySelector(".learning-cards")
+            .scrollIntoView({behavior: "smooth"});
+    }
+
+    if(page === "My Profile") {
+        document.querySelector(".profile-card")
+            .scrollIntoView({behavior: "smooth"});
+    }
+
+    if(page === "Achievements") {
+        document.querySelector(".achievements")
+            .scrollIntoView({behavior: "smooth"});
+    }
+
+    if(page === "Progress") {
+        document.querySelector(".goal-card")
+            .scrollIntoView({behavior: "smooth"});
+    }
+
+    if(page === "AI Learning Buddy") {
+        document.querySelector(".buddy")
+            .scrollIntoView({behavior: "smooth"});
+    }
+
+    if(page === "Quiz & Results") {
+        document.querySelector(".card")
+            .scrollIntoView({behavior: "smooth"});
+    }
+
+    if(window.innerWidth <= 768) {
+        document.getElementById("sidebar").classList.remove("open");
+    }
+}
+
+/* INTEREST SELECTION */
+
+let selectedInterest = "Cricket";
+
+function selectInterest(element, interest) {
+
+    document.querySelectorAll(".interest").forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+    selectedInterest = interest;
+
+    showToast(interest + " selected!");
+}
+
+/* AI CONCEPT EXPLORER */
+
+function exploreConcept() {
+
+    let institution = document.getElementById("institution").value;
+    let course = document.getElementById("course").value;
+    let subject = document.getElementById("subject").value;
+
+    let topic = document.getElementById("customTopic").value
+                || document.getElementById("topicSelect").value;
+
+    if(!institution || !course || !subject || !topic) {
+        showToast("Please select all learning details!");
+        return;
+    }
+
+    let message =
+        "Learning Concept: " + topic +
+        "\nInstitution: " + institution +
+        "\nClass/Course: " + course +
+        "\nSubject: " + subject +
+        "\nInterest: " + selectedInterest;
+
+    showToast("AI Explanation Generated! ✨");
+
+    alert(
+        "CONCEPTVERSE AI\n\n" +
+        message +
+        "\n\nYour concept will be explained through " +
+        selectedInterest +
+        " in an easy and fun way!"
+    );
+}
+
+/* LEARNING CARDS */
+
+function startCourse(course) {
+
+    showToast("Opening " + course + "...");
+
+    alert(
+        "CONTINUE LEARNING\n\n" +
+        course +
+        "\n\nYour learning session is ready!"
+    );
+}
+
+/* DAILY GOAL */
+
+let learningMinutes = 18;
+let xp = 850;
+
+function completeGoal() {
+
+    learningMinutes += 5;
+    xp += 25;
+
+    if(learningMinutes > 30) {
+        learningMinutes = 30;
+    }
+
+    let percent = Math.round((learningMinutes / 30) * 100);
+
+    document.getElementById("goalPercent").innerText = percent + "%";
+
+    document.getElementById("goalText").innerText =
+        learningMinutes + " / 30 minutes completed";
+
+    document.querySelector(".goal-circle").style.borderTopColor =
+        "#29b77a";
+
+    document.getElementById("xpCount").innerText = xp + " XP";
+
+    showToast("+25 XP Earned! 🎉");
+}
+
+/* SEARCH */
+
+function searchContent() {
+
+    let search = document.getElementById("searchInput")
+                    .value.toLowerCase();
+
+    document.querySelectorAll(".searchable").forEach(item => {
+
+        let text = item.innerText.toLowerCase();
+
+        if(text.includes(search)) {
+            item.classList.remove("hidden");
+        } else {
+            item.classList.add("hidden");
+        }
+
+    });
+}
+
+/* SCROLL */
+
+function scrollToExplorer() {
+
+    document.getElementById("explorer")
+        .scrollIntoView({behavior: "smooth"});
+}
+
+/* TOAST MESSAGE */
+
+function showToast(message) {
+
+    let toast = document.getElementById("toast");
+
+    toast.innerText = message;
+
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 2500);
+}
+
+</script>
+
+</body>
+</html>
