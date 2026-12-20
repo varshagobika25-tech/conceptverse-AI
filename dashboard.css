@@ -1,0 +1,219 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    background: #f3f5fb;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 240px;
+    background: #202b50;
+    color: white;
+    padding: 25px 15px;
+    min-height: 100vh;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #536dfe;
+}
+
+/* Main Content */
+
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #202b50;
+}
+
+header p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.profile {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+}
+
+/* Welcome Section */
+
+.welcome {
+    background: linear-gradient(120deg, #536dfe, #8b5cf6);
+    padding: 35px;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    margin-bottom: 20px;
+}
+
+button {
+    background: white;
+    color: #536dfe;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #e9edff;
+}
+
+/* Cards */
+
+.section-title {
+    margin-bottom: 20px;
+    color: #202b50;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #0000000d;
+}
+
+.card h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #536dfe;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #777;
+}
+
+/* Bottom Section */
+
+.bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.progress-box,
+.activity {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.bottom h2 {
+    color: #202b50;
+    margin-bottom: 20px;
+}
+
+.progress-box p {
+    margin: 15px 0 8px;
+}
+
+.progress {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    background: #536dfe;
+    border-radius: 10px;
+}
+
+.activity p {
+    margin: 18px 0;
+    color: #555;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .cards,
+    .bottom {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        align-items: flex-start;
+    }
+}
